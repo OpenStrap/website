@@ -24,6 +24,8 @@
   { "pattern": "openstrap.site", "custom_domain": true },
   { "pattern": "www.openstrap.site", "custom_domain": true }
 ],
-  "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "openstrap_site_events" }],
+  // Click and campaign events. To move to Analytics Engine instead, swap this binding for
+  // "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "openstrap_site_events" }]
+  "d1_databases": [{ "binding": "EVENTS_DB", "database_name": "openstrap-site-events", "database_id": "2d9a0636-aa77-4609-908e-013237789405" }],
   "workers_dev": true
 }

@@ -92,9 +92,8 @@ class Remove {
 }
 
 // One row per outbound click (/go/<name>) and per campaign landing (any page opened with ?utm_source=...).
-// Workers Analytics Engine, free plan: 100k writes/day. Query it with the SQL API; blobs are:
-// kind, target-or-path, referring page, utm_source, utm_medium, utm_campaign, country, human|bot
-function track(env, request, kind, label) {
+// Columns: kind, label (link name or page path), referring page, utm_source, utm_medium, utm_campaign, country, bot.
+function track(env, ctx, request, kind, label) {
   try {
     const u = new URL(request.url)
     const q = u.searchParams
@@ -103,14 +102,24 @@ function track(env, request, kind, label) {
       const r = new URL(request.headers.get('referer') || '')
       ref = r.host === u.host ? r.pathname : r.host
     } catch {}
-    const bot = /bot|crawl|spider|preview|facebookexternalhit|slurp/i.test(request.headers.get('user-agent') || '')
-    env.EVENTS?.writeDataPoint({
-      indexes: [kind],
-      blobs: [kind, label, ref, q.get('utm_source') || '', q.get('utm_medium') || '', q.get('utm_campaign') || '',
-        request.cf?.country || '', bot ? 'bot' : 'human'],
-      doubles: [1],
-    })
+    const bot = /bot|crawl|spider|preview|facebookexternalhit|slurp/i.test(request.headers.get('user-agent') || '') ? 1 : 0
+    record(env, ctx, [kind, label, ref, q.get('utm_source') || '', q.get('utm_medium') || '', q.get('utm_campaign') || '', request.cf?.country || '', bot])
   } catch {}
+}
+
+// Where rows go is decided by the binding in wrangler.jsonc, so changing sink needs no code change:
+//   EVENTS_DB -> D1 table `events` (permanent, free tier, query with SQL)
+//   EVENTS    -> Workers Analytics Engine dataset (same columns as blob1..blob7 + double1 = bot)
+function record(env, ctx, row) {
+  if (env.EVENTS_DB) {
+    ctx.waitUntil(
+      env.EVENTS_DB.prepare(
+        'INSERT INTO events (ts, kind, label, ref, utm_source, utm_medium, utm_campaign, country, bot) VALUES (?,?,?,?,?,?,?,?,?)',
+      ).bind(Date.now(), ...row).run().catch(() => {}),
+    )
+  } else if (env.EVENTS) {
+    env.EVENTS.writeDataPoint({ indexes: [row[0]], blobs: row.slice(0, 7), doubles: [row[7]] })
+  }
 }
 
 // Static sitemap plus every published Ghost post, so new posts reach Google without a rebuild.
@@ -143,13 +152,13 @@ export default {
     if (go) {
       const target = TARGETS[go[1]]
       if (!target) return new Response('Not found', { status: 404 })
-      track(env, request, 'click', go[1])
+      track(env, ctx, request, 'click', go[1])
       return new Response(null, { status: 302, headers: { location: target, 'cache-control': 'no-store' } })
     }
     const page = await env.ASSETS.fetch(request)
     if (request.method !== 'GET' || !(page.headers.get('content-type') || '').includes('text/html')) return page
 
-    if (url.searchParams.has('utm_source')) track(env, request, 'landing', path)
+    if (url.searchParams.has('utm_source')) track(env, ctx, request, 'landing', path)
 
     let meta = PAGES[path]
     if (meta === null) return page
