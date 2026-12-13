@@ -6,6 +6,8 @@
  * Blog posts are looked up in Ghost (public Content API) so each post previews with its own title and image.
  */
 
+import { TARGETS } from '../src/links.ts'
+
 const SITE = 'https://openstrap.org'
 const SUFFIX = ' · OpenStrap'
 
@@ -89,6 +91,28 @@ class Remove {
   element(el) { el.remove() }
 }
 
+// One row per outbound click (/go/<name>) and per campaign landing (any page opened with ?utm_source=...).
+// Workers Analytics Engine, free plan: 100k writes/day. Query it with the SQL API; blobs are:
+// kind, target-or-path, referring page, utm_source, utm_medium, utm_campaign, country, human|bot
+function track(env, request, kind, label) {
+  try {
+    const u = new URL(request.url)
+    const q = u.searchParams
+    let ref = ''
+    try {
+      const r = new URL(request.headers.get('referer') || '')
+      ref = r.host === u.host ? r.pathname : r.host
+    } catch {}
+    const bot = /bot|crawl|spider|preview|facebookexternalhit|slurp/i.test(request.headers.get('user-agent') || '')
+    env.EVENTS?.writeDataPoint({
+      indexes: [kind],
+      blobs: [kind, label, ref, q.get('utm_source') || '', q.get('utm_medium') || '', q.get('utm_campaign') || '',
+        request.cf?.country || '', bot ? 'bot' : 'human'],
+      doubles: [1],
+    })
+  } catch {}
+}
+
 // Static sitemap plus every published Ghost post, so new posts reach Google without a rebuild.
 // If Ghost is unreachable the static file is served unchanged.
 async function sitemap(request, env) {
@@ -114,8 +138,18 @@ export default {
     const url = new URL(request.url)
     const path = url.pathname.replace(/\/+$/, '') || '/'
     if (path === '/sitemap.xml') return sitemap(request, env)
+
+    const go = path.match(/^\/go\/([a-z]+)$/)
+    if (go) {
+      const target = TARGETS[go[1]]
+      if (!target) return new Response('Not found', { status: 404 })
+      track(env, request, 'click', go[1])
+      return new Response(null, { status: 302, headers: { location: target, 'cache-control': 'no-store' } })
+    }
     const page = await env.ASSETS.fetch(request)
     if (request.method !== 'GET' || !(page.headers.get('content-type') || '').includes('text/html')) return page
+
+    if (url.searchParams.has('utm_source')) track(env, request, 'landing', path)
 
     let meta = PAGES[path]
     if (meta === null) return page

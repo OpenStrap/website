@@ -1,5 +1,6 @@
 import Arrow from '../Arrow'
 import { Reveal } from '../ui'
+import { LINKS } from '../links'
 
 /*
  * Right under the hero: is it legit, and does it work with mine.
@@ -7,8 +8,8 @@ import { Reveal } from '../ui'
  * Device names are plain text: no maker logos.
  */
 const PRESS = [
-  { outlet: 'Hackaday', href: 'https://hackaday.com/2026/07/15/making-a-locked-down-wearable-work-without-a-subscription/' },
-  { outlet: 'Adafruit', href: 'https://blog.adafruit.com/2026/07/15/openstrap-edge-makes-a-whoop-4-0-band-useful-without-a-subscription/' },
+  { outlet: 'Hackaday', href: LINKS.hackaday },
+  { outlet: 'Adafruit', href: LINKS.adafruit },
 ]
 
 const WORKS_WITH = ['WHOOP 4.0 · 5.0 · MG', 'Polar H10', 'Any Bluetooth heart-rate strap', 'Mi Scale']
