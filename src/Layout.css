@@ -1,0 +1,718 @@
+/* ---------- Inner page header: the hero's frame, night ground, optional photo on the right ---------- */
+.page-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(520px, 78svh, 820px);
+  padding: 140px clamp(20px, 4vw, 64px) clamp(32px, 4.4vw, 72px);
+  border-radius: 32px;
+  color: var(--white);
+  background:
+    radial-gradient(70% 90% at 100% 100%, rgb(82 54 190 / 0.55), transparent 65%),
+    radial-gradient(50% 70% at 85% 110%, rgb(221 68 35 / 0.45), transparent 60%),
+    var(--night);
+}
+
+/* the photo keeps close to its own 3:2 shape on the right and fades into the night on its left,
+   so wide screens don't zoom in and crop heads off */
+.page-head__photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: max(64%, 760px);
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 35%;
+  mask-image: linear-gradient(90deg, transparent, #000 35%);
+}
+
+@media (max-width: 760px) {
+  .page-head__photo {
+    width: 100%;
+    mask-image: none;
+  }
+  /* on phones the title sits over the photo itself, so shade it more */
+  .page-head__shade {
+    background: linear-gradient(0deg, rgb(20 15 28 / 0.88) 0%, rgb(20 15 28 / 0.55) 55%, rgb(20 15 28 / 0.25) 100%);
+  }
+}
+
+/* keeps the title readable over the photo's empty left side */
+.page-head__shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(20 15 28 / 0.8) 0%, rgb(20 15 28 / 0.35) 50%, transparent 75%),
+    linear-gradient(0deg, rgb(20 15 28 / 0.6), transparent 45%);
+}
+
+.page-head__text {
+  max-width: 1000px;
+}
+
+.page-head__label {
+  margin: 0 0 20px;
+  font-size: var(--t-eyebrow);
+  font-weight: 600;
+  color: var(--eyebrow-night);
+}
+
+.page-head__title {
+  margin: 0;
+  max-width: 13ch;
+  font-size: clamp(52px, 8vw, 128px);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.page-head__intro {
+  margin: 28px 0 0;
+  max-width: 40ch;
+  font-size: var(--t-sub);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: rgb(255 255 255 / 0.78);
+}
+
+@media (max-width: 640px) {
+  .page-head {
+    min-height: 560px;
+    padding-top: 120px;
+    border-radius: 24px;
+  }
+}
+
+/* ---------- Footer social row ---------- */
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: rgb(255 255 255 / 0.8);
+  background: rgb(255 255 255 / 0.08);
+  transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.social a:hover,
+.social a:focus-visible {
+  color: var(--night);
+  background: var(--white);
+}
+
+/* ---------- Footer placement ---------- */
+.footer > :not(.footer__word) {
+  max-width: var(--wrap);
+  margin-inline: auto;
+}
+
+/* the home page ends on the night CTA frame, so the footer stacks under it; other pages need air */
+.page:not(:has(.cta)) + .footer {
+  margin-top: clamp(80px, 9vw, 140px);
+}
+
+/* the last section of an inner page is a night frame: stack the footer under it like home */
+.page:has(> .sec--night:last-child) + .footer {
+  margin-top: 0;
+}
+
+/* current page in the nav */
+.nav__links a[aria-current='page'] {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .page-head {
+    min-height: 440px;
+    padding: 100px 18px 26px;
+    border-radius: 24px;
+  }
+}
+
+.page-head ~ .devices-sec {
+  padding-top: clamp(56px, 7vw, 140px);
+}
+
+/* ---------- Before you pair ---------- */
+.pair {
+  padding: clamp(56px, 7vw, 96px) 16px 0;
+}
+
+.pair__title {
+  margin: 0 0 clamp(20px, 2.4vw, 32px);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.pair__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 36px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pair__item {
+  padding-top: 18px;
+  border-top: 1px solid rgb(15 13 18 / 0.14);
+}
+
+.pair__num {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #a23f78;
+  font-variant-numeric: tabular-nums;
+}
+
+.pair__item h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.pair__item p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #57535c;
+}
+
+@media (max-width: 860px) {
+  .pair__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  overflow: hidden;
+  margin: 12px;
+  padding: clamp(36px, 4vw, 64px) clamp(20px, 3.4vw, 52px) 28px;
+  border-radius: 32px;
+  color: var(--white);
+  background: var(--night);
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding-bottom: clamp(32px, 4vw, 56px);
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.footer__mark {
+  width: 28px;
+  height: 28px;
+  background: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.footer__brand p {
+  max-width: 34ch;
+  margin: 16px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.65);
+}
+
+.footer__title {
+  margin: 4px 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.footer__col ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__col a {
+  font-size: 17px;
+  color: rgb(255 255 255 / 0.85);
+  transition: color 0.2s var(--ease);
+}
+
+.footer__col a:hover {
+  color: var(--white);
+}
+
+.footer__legal {
+  display: grid;
+  gap: 10px;
+  padding-top: 24px;
+}
+
+.footer__legal p {
+  max-width: 110ch;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.6);
+}
+
+@media (max-width: 860px) {
+  .footer__top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer {
+    margin: 64px 8px 8px;
+    border-radius: 24px;
+  }
+}
+
+/* ---------- Mobile menu (Radix Dialog sheet) ---------- */
+.footer__word {
+  margin: clamp(32px, 4vw, 56px) 0 calc(clamp(36px, 4vw, 64px) * -0.4);
+  font-size: clamp(64px, 17.5vw, 270px);
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  text-align: center;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.08);
+  user-select: none;
+}
+
+.menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+}
+
+.menu-btn span {
+  display: block;
+  height: 1.6px;
+  border-radius: 2px;
+  background: var(--white);
+}
+
+@media (max-width: 1000px) {
+  .menu-btn {
+    display: flex;
+  }
+  .nav {
+    justify-content: space-between;
+  }
+}
+
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(15 13 18 / 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fade-in 0.3s var(--ease);
+}
+
+.sheet {
+  position: fixed;
+  inset: 8px 8px auto;
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 18px 20px 24px;
+  border-radius: 24px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.6);
+  animation: sheet-in 0.45s var(--ease);
+}
+
+.sheet:focus {
+  outline: none;
+}
+
+.sheet__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.sheet__close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgb(15 13 18 / 0.15);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sheet__links {
+  display: grid;
+}
+
+.sheet__links a {
+  padding: 12px 0;
+  border-bottom: 1px solid rgb(15 13 18 / 0.1);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.sheet__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.orb-btn--ink {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.sheet__apk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1.5px solid rgb(15 13 18 / 0.3);
+  padding-bottom: 2px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.98);
+  }
+}
+
+/* ---------- Page transitions (React Router viewTransition) ---------- */
+::view-transition-old(root) {
+  animation: vt-out 0.25s var(--ease) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-in 0.45s var(--ease) both;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet-overlay,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* ---------- Press strip ---------- */
+.press {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: 12px;
+  padding: 18px clamp(20px, 2.4vw, 32px);
+  border-radius: 24px;
+  border: 1px solid rgb(15 13 18 / 0.1);
+  color: var(--ink);
+}
+
+.press__label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b6770;
+}
+
+.press__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.press__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.press__outlet {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.press__headline {
+  overflow: hidden;
+  font-size: 15px;
+  color: #3f3b44;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color 0.2s var(--ease);
+}
+
+.press__item:hover .press__headline {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.press__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #6b6770;
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .press {
+    grid-template-columns: 1fr;
+  }
+  .press__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .press__item {
+    grid-template-columns: 1fr auto;
+  }
+  .press__headline {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    white-space: normal;
+  }
+}
+
+/* ---------- Home: closing download block ---------- */
+.get-app {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: clamp(96px, 11vw, 168px);
+  padding: clamp(40px, 6vw, 96px) clamp(24px, 5vw, 80px) clamp(150px, 14vw, 220px);
+  border-radius: 32px;
+  color: var(--white);
+  background: var(--plum);
+}
+
+.get-app__mark {
+  position: absolute;
+  z-index: -1;
+  right: clamp(-80px, -4vw, -20px);
+  top: 50%;
+  width: clamp(260px, 34vw, 520px);
+  aspect-ratio: 1;
+  translate: 0 -55%;
+  background: rgb(255 255 255 / 0.06);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  animation: spin 60s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.get-app__label {
+  display: inline-flex;
+  margin: 0 0 24px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: var(--t-label);
+  font-weight: 600;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.get-app__title {
+  margin: 0 0 24px;
+  max-width: 12ch;
+  font-size: clamp(48px, 7.4vw, 120px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.get-app__intro {
+  margin: 0 0 40px;
+  max-width: 32ch;
+  font-size: var(--t-lead);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.get-app__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+/* store-style buttons, without claiming a store listing */
+.get-app__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 210px;
+  padding: 14px 24px 14px 18px;
+  border-radius: 18px;
+  color: var(--ink);
+  background: var(--white);
+  transition: transform 0.4s var(--ease);
+}
+
+.get-app__btn:hover {
+  transform: translateY(-2px);
+}
+
+.get-app__btn svg {
+  flex: none;
+}
+
+.get-app__btn span {
+  display: grid;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.get-app__btn small {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.get-app__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* dusk sky from the hero, dithered up from the bottom edge */
+.get-app__sky {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+}
+
+.get-app__floor {
+  height: clamp(40px, 4vw, 64px);
+  background: linear-gradient(90deg, #dd4423, #a23f78, #5236be);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .get-app__mark {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .get-app {
+    padding-bottom: 180px;
+    border-radius: 24px;
+  }
+  .get-app__btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* holds the page height while a lazily loaded page arrives */
+.page-loading {
+  min-height: 100svh;
+}

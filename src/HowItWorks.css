@@ -1,0 +1,450 @@
+/* night section; the brand colours glow faintly from opposite corners */
+.how {
+  background:
+    radial-gradient(60% 50% at 0% 0%, rgb(221 68 35 / 0.16), transparent 70%),
+    radial-gradient(60% 50% at 100% 100%, rgb(82 54 190 / 0.24), transparent 70%),
+    var(--night);
+}
+
+/* ---------- Story: step title + progress, played inside the chart ---------- */
+.story {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 28px;
+}
+
+.story__steps {
+  display: flex;
+  gap: 4px;
+}
+
+.story__step {
+  position: relative;
+  overflow: hidden;
+  width: 26px;
+  height: 3px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.18);
+}
+
+.story__step.is-done {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.story__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  transform-origin: 0 50%;
+  animation: story-fill linear forwards;
+}
+
+@keyframes story-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.story__title {
+  flex: 1;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.story__title--break {
+  color: #ff9a7d;
+}
+
+.edge__cut-label {
+  fill: #ff9a7d;
+  font-size: 13px;
+  font-weight: 600;
+  stroke: #1c1622;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* ---------- Flow panel (same surface as Why) ---------- */
+.flow {
+  padding: clamp(16px, 2vw, 28px);
+  border-radius: 28px;
+  color: var(--white);
+  background: rgb(255 255 255 / 0.03);
+  box-shadow: inset 0 0 0 1px var(--line-night);
+}
+
+.flow__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tabs {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.tabs__tab {
+  position: relative;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: rgb(255 255 255 / 0.75);
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.3s var(--ease);
+}
+
+.tabs__tab[aria-selected='true'] {
+  color: var(--ink);
+}
+
+.tabs__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--white);
+}
+
+.tabs__text {
+  position: relative;
+}
+
+
+.flow__panel {
+  padding: clamp(20px, 3vw, 40px) clamp(4px, 1vw, 12px) clamp(8px, 1.2vw, 16px);
+}
+
+.flow__caption {
+  max-width: 60ch;
+  min-height: 3em;
+  margin: clamp(16px, 2vw, 28px) auto 0;
+  text-align: center;
+  font-size: var(--t-body);
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.9);
+}
+
+.flow__note {
+  max-width: 64ch;
+  margin: 10px auto 0;
+  text-align: center;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.62);
+}
+
+/* ---------- Diagram ---------- */
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.diagram--v {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.edge__line {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 1.6;
+  transition: stroke 0.5s var(--ease);
+}
+
+.edge--dashed .edge__line {
+  stroke-dasharray: 5 6;
+}
+
+.edge--dead .edge__line {
+  stroke: rgb(255 255 255 / 0.12);
+}
+
+.edge__dot--stopped {
+  fill: #ff8a6b;
+}
+
+.edge__dot {
+  fill: var(--white);
+}
+
+.edge__label {
+  fill: rgb(255 255 255 / 0.7);
+  /* dark halo so a line never runs through the text */
+  stroke: #1c1622;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.edge__cut circle {
+  fill: #dd4423;
+}
+
+.edge__cut path {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.node rect {
+  fill: rgb(255 255 255 / 0.06);
+  stroke: rgb(255 255 255 / 0.22);
+  stroke-width: 1;
+  transition:
+    fill 0.5s var(--ease),
+    stroke 0.5s var(--ease);
+}
+
+.node--us rect {
+  stroke: none;
+}
+
+.node {
+  transition: opacity 0.5s var(--ease);
+}
+
+.node--dead {
+  opacity: 0.28;
+}
+
+.node--partial rect {
+  stroke: #f2a65a;
+  stroke-dasharray: 4 4;
+}
+
+/* ---------- Control tags under nodes ---------- */
+.tag rect {
+  stroke-width: 1;
+}
+
+.tag text {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* solid fills (the same tints flattened onto the panel) so connector lines never show through */
+.tag--maker rect {
+  fill: #392a2b;
+  stroke: rgb(242 166 90 / 0.6);
+}
+
+.tag--maker text {
+  fill: #f6b77a;
+}
+
+.tag--us rect {
+  fill: #1e2f2e;
+  stroke: rgb(47 179 106 / 0.65);
+}
+
+.tag--us text {
+  fill: #6fdc9c;
+}
+
+.tags {
+  transition: opacity 0.5s var(--ease);
+}
+
+.diagram--v .tag text {
+  font-size: 13px;
+}
+
+.tags--dim {
+  opacity: 0.3;
+}
+
+/* ---------- Badges ---------- */
+.node .badge--partial {
+  fill: #f2a65a;
+  stroke: none;
+}
+
+.badge--ok {
+  fill: #2fb36a;
+}
+
+.badge__text {
+  fill: #1a1420;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.badge__text--ok {
+  fill: var(--white);
+}
+
+.badge__check {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.node__icon {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.node__mark {
+  fill: var(--white);
+}
+
+.node__label {
+  fill: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.node--us .node__label {
+  font-size: 17px;
+}
+
+.node__sub {
+  fill: rgb(255 255 255 / 0.62);
+  font-size: 12.5px;
+}
+
+.node--us .node__sub {
+  fill: rgb(255 255 255 / 0.85);
+  font-size: 13px;
+}
+
+.diagram--v .node__label {
+  font-size: 12px;
+}
+
+.diagram--v .node--us .node__label {
+  font-size: 17px;
+}
+
+/* phones: drop the small second line on regular nodes so labels stay legible */
+.diagram--v .node:not(.node--us) .node__sub {
+  display: none;
+}
+
+.diagram--v .node--us .node__sub {
+  font-size: 12.5px;
+}
+
+.diagram--v .edge__label {
+  font-size: 13px;
+}
+
+/* ---------- Access facts ---------- */
+.access {
+  padding: clamp(40px, 5vw, 64px) 16px 0;
+}
+
+.access__title {
+  margin: 0 0 20px;
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.access__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 36px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.access__item {
+  display: flex;
+  flex-direction: column;
+  padding-top: 18px;
+  border-top: 1px solid rgb(15 13 18 / 0.14);
+}
+
+.access__who {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.access__text {
+  flex: 1;
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #3f3b44;
+  text-wrap: pretty;
+}
+
+.access__src {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #57535c;
+  text-decoration: underline;
+  text-decoration-color: rgb(15 13 18 / 0.25);
+  text-underline-offset: 3px;
+  transition: color 0.3s var(--ease);
+}
+
+.access__src:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 1000px) {
+  .access__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .how__head,
+  .access {
+    padding-inline: 10px;
+  }
+  .flow {
+    padding: 12px;
+    border-radius: 22px;
+  }
+  .flow__panel {
+    padding-inline: 0;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tabs__tab {
+    padding: 9px 6px;
+    font-size: 15px;
+  }
+  .access__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Mohammad Abdul Sahil",
+    "email": "hello@openstrap.org",
+    "description": "Founder and maintainer of OpenStrap, based in India. I build and maintain every part of the project: the Bluetooth protocol library, the analytics library and the mobile app.",
+    "webpageUrl": {
+      "url": "https://openstrap.org"
+    }
+  },
+  "projects": [
+    {
+      "guid": "openstrap",
+      "name": "OpenStrap",
+      "description": "A health app for your wearables. No subscription, no fees, private by default. Your heart rate, HRV, sleep, recovery and strain are computed on your phone and never leave it. It works with WHOOP 4.0, 5.0 and MG, Polar H10 and any standard Bluetooth heart-rate strap, and the Mi scale. Oura, Polar Loop, Ultrahuman, Colmi, Garmin, Pebble, Coros and Mi Band are in development. Three AGPL-3.0 repositories: the app, a pure-Dart protocol library and a pure-Dart analytics library.",
+      "webpageUrl": {
+        "url": "https://openstrap.org"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/OpenStrap/edge"
+      },
+      "licenses": ["spdx:AGPL-3.0-only"],
+      "tags": ["health", "fitness", "wearables", "privacy", "flutter", "bluetooth", "local-first", "mobile"]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank-transfer",
+        "type": "bank",
+        "address": "Bank transfer in INR, India",
+        "description": "Bank account details are shared privately with the funder on request."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "annual-grant",
+        "status": "active",
+        "name": "Annual development grant",
+        "description": "Active development work on OpenStrap: maintaining device support, verifying new wearables on real hardware, fixing reported bugs and keeping the app free and open source.",
+        "amount": 600000,
+        "currency": "INR",
+        "frequency": "yearly",
+        "channels": ["bank-transfer"]
+      }
+    ]
+  }
+}

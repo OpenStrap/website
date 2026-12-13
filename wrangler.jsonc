@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Vite builds to ./dist. A small Worker (worker/index.js) rewrites the social-preview tags per page;
+  // every other request is served straight from static assets.
+  "name": "openstrap-website",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-11-21",
+  "assets": {
+    "directory": "./dist",
+    // React Router: any path that isn't a file gets index.html (e.g. /blog/some-post)
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    // only page routes run the Worker; files (JS, CSS, images, /og cards) never do
+    "run_worker_first": ["/", "/devices", "/science", "/privacy", "/download", "/community", "/faq", "/blog", "/blog/*", "/sitemap.xml"]
+  },
+  // Ghost Content API: the key is public by design (read-only, published posts only)
+  "vars": {
+    "GHOST_URL": "https://blog-cms.openstrap.site",
+    "GHOST_CONTENT_KEY": "6f8c474e2b78894430d59ca3d6"
+  },
+  "routes": [
+  { "pattern": "openstrap.org", "custom_domain": true },
+  { "pattern": "www.openstrap.org", "custom_domain": true },
+  { "pattern": "openstrap.site", "custom_domain": true },
+  { "pattern": "www.openstrap.site", "custom_domain": true }
+],
+  "workers_dev": true
+}

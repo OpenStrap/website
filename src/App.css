@@ -1,0 +1,392 @@
+.page {
+  padding: 12px;
+}
+
+/* Hero and inner-page headers stay full-bleed; everything else sits in a
+   centred column so wide screens don't stretch 15px text across 2500px. */
+.page > :not(.hero, .page-head, .page-loading, .sec) {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+/* ---------- Frame + stacked layers ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: calc(100svh - 24px);
+  min-height: 640px;
+  border-radius: 32px;
+  color: var(--white);
+  background: #5a2a7a;
+  container-type: size;
+}
+
+.layer,
+.word {
+  position: absolute;
+  inset: 0;
+}
+
+.layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.layer--cut {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(20 10 40 / 0.35) 0%, transparent 18%),
+    linear-gradient(0deg, rgb(25 8 20 / 0.6) 0%, transparent 34%);
+}
+
+/* ---------- Giant word, behind the runner ---------- */
+.word {
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  /* pushed down to leave a clear line of space for the kicker above */
+  padding: clamp(160px, 20cqh, 250px) 2.4cqw 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-stretch: 60%;
+  font-weight: 900;
+  font-size: min(50cqh, 30cqw);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+
+.word__part {
+  display: flex;
+  overflow: hidden;
+  /* room for the italic overhang so the slant isn't clipped by the mask */
+  padding: 0.04em 0.1em 0 0.14em;
+  margin: 0 -0.1em 0 -0.14em;
+}
+
+.word__part > span {
+  display: block;
+  will-change: transform;
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 0 20px;
+}
+
+.notch {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  translate: -50% 0;
+  width: 340px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  padding-bottom: 4px;
+  color: var(--ink);
+}
+
+.notch__shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--paper);
+}
+
+.brand {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.brand__mark {
+  width: 26px;
+  height: 26px;
+  background: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.nav__links {
+  display: flex;
+  gap: 6px;
+}
+
+.nav__links a {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background 0.3s var(--ease),
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+.nav__links a:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+
+.nav__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 5px 0 18px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav__orb {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  transition: transform 0.5s var(--ease);
+}
+
+.nav__cta:hover .nav__orb {
+  transform: rotate(45deg);
+}
+
+/* ---------- Foreground UI ---------- */
+.ui {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.ui a {
+  pointer-events: auto;
+}
+
+.kicker {
+  position: absolute;
+  left: 28px;
+  top: clamp(96px, 12cqh, 170px);
+  font-size: clamp(20px, 2.3cqw, 32px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--white);
+  text-shadow: 0 2px 24px rgb(20 5 25 / 0.7);
+}
+
+.foot {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 24px 24px 28px;
+}
+
+.pitch {
+  max-width: 400px;
+}
+
+.pitch p {
+  margin: 0 0 22px;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 450;
+  text-wrap: pretty;
+  text-shadow: 0 1px 18px rgb(30 8 30 / 0.35);
+}
+
+.ctas {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.orb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 52px;
+  padding: 0 6px 0 24px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.4s var(--ease);
+}
+
+.orb-btn:active {
+  transform: scale(0.97);
+}
+
+.orb-btn__orb {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--white);
+  transition: transform 0.5s var(--ease);
+}
+
+.orb-btn:hover .orb-btn__orb {
+  transform: rotate(45deg);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid rgb(255 255 255 / 0.5);
+  transition: border-color 0.3s var(--ease);
+}
+
+.link:hover {
+  border-color: var(--white);
+}
+
+/* ---------- Strap card ---------- */
+.card a {
+  display: block;
+  width: 216px;
+  padding: 8px;
+  border-radius: 22px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 24px 50px -24px rgb(20 0 30 / 0.55);
+  transition: transform 0.5s var(--ease);
+}
+
+.card a:hover {
+  transform: translateY(-4px);
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.card__body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 12px 6px 4px 6px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.card__go {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1000px) {
+  .nav__links {
+    display: none;
+  }
+  .nav {
+    justify-content: flex-end;
+  }
+  .card {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 8px;
+  }
+  .hero {
+    height: calc(100svh - 16px);
+    min-height: 600px;
+    border-radius: 24px;
+  }
+  .nav__cta {
+    display: none; /* the beta button sits at the bottom of the hero on phones */
+  }
+  .notch {
+    width: 250px;
+    height: 48px;
+    padding-bottom: 3px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .brand__mark {
+    width: 22px;
+    height: 22px;
+  }
+  .word {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: clamp(150px, 19cqh, 220px) 16px 0 30px;
+    font-size: 44cqw;
+    line-height: 0.82;
+  }
+  .kicker {
+    left: 18px;
+    top: 13cqh;
+    font-size: clamp(18px, 5cqw, 24px);
+  }
+  .card {
+    display: none;
+  }
+  .foot {
+    padding: 0 18px 20px;
+  }
+  .pitch p {
+    font-size: 15.5px;
+    margin-bottom: 18px;
+  }
+}

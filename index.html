@@ -1,189 +1,90 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OpenStrap · open health for your wearables</title>
-<meta name="description" content="OpenStrap is a free, open-source health app for your wearables. No subscription, private by default, everything computed on your phone.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f1f3ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1412" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
-<link rel="preload" as="image" href="assets/hero-run-club-dawn.webp" imagesrcset="assets/hero-run-club-dawn-800.webp 800w, assets/hero-run-club-dawn.webp 1376w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js')</script>
-</head>
-<body>
-<a class="skip" href="#devices">Skip to content</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenStrap: you bought it, you should own it</title>
+    <meta name="description" content="A free, open-source health app for the wearables you already own. No subscription, no account, computed on your phone." />
+    <link rel="canonical" href="https://openstrap.org/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="application-name" content="OpenStrap" />
+    <meta name="theme-color" content="#140f1c" />
+    <meta name="color-scheme" content="light" />
 
-<header class="nav" data-nav>
-  <a class="nav__brand" href="#top" aria-label="OpenStrap, back to top">openstrap</a>
-  <nav aria-label="Main">
-    <ul class="nav__links" role="list">
-      <li><a href="#devices">Devices</a></li>
-      <li><a href="#community">Community</a></li>
-      <li><a href="#">Blog</a><!-- TODO: blog URL --></li>
-      <li><a href="https://github.com/OpenStrap">GitHub</a></li>
-    </ul>
-  </nav>
-  <a class="pill pill--nav" href="https://github.com/OpenStrap/edge/releases">Download</a>
-</header>
+    <!-- Icons: tab (SVG + ICO fallback), iOS home screen, Android/PWA via the manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="OpenStrap" />
 
-<main id="top">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__media">
-    <img class="hero__photo" src="assets/hero-run-club-dawn.webp" srcset="assets/hero-run-club-dawn-800.webp 800w, assets/hero-run-club-dawn.webp 1376w" sizes="100vw" alt="A small group of runners of different ages jogging together along a coastal trail at sunrise." width="1376" height="768" fetchpriority="high">
-  </div>
+    <!-- Open Graph: link previews on LinkedIn, iMessage, Slack, Discord, WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenStrap" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content="https://openstrap.org/" />
+    <meta property="og:title" content="OpenStrap: you bought it, you should own it" />
+    <meta property="og:description" content="A free, open-source health app for the wearables you already own. No subscription, no account, computed on your phone." />
+    <meta property="og:image" content="https://openstrap.org/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A runner at dusk in front of the words OWN IT, with the OpenStrap logo and the line: You bought it. You should own it." />
 
-  <div class="hero__body">
-    <div class="hero__copy">
-      <p class="eyebrow">Open health for a more open society</p>
-      <h1 id="hero-title">Health tracking that answers to you, not a&nbsp;subscription.</h1>
-      <p class="hero__lede">A free, open-source app for the wearable you already own. Private by default, with every number worked out on your phone.</p>
-      <div class="hero__actions">
-        <a class="pill pill--light" href="https://github.com/OpenStrap/edge/releases">Download the app <span class="pill__arrow" aria-hidden="true">↗</span></a>
-        <a class="textlink textlink--light" href="https://github.com/OpenStrap/edge">Read the code</a>
-      </div>
-    </div>
-  </div>
+    <!-- X / Twitter card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@openstrap" />
+    <meta name="twitter:title" content="OpenStrap: you bought it, you should own it" />
+    <meta name="twitter:description" content="A free, open-source health app for the wearables you already own. No subscription, no account, computed on your phone." />
+    <meta name="twitter:image" content="https://openstrap.org/og-image.jpg" />
+    <meta name="twitter:image:alt" content="A runner at dusk in front of the words OWN IT, with the OpenStrap logo." />
 
-  <p class="wordmark" aria-hidden="true"><span><span>open</span><span>strap</span></span></p>
-</section>
-
-<div class="ticker" aria-hidden="true">
-  <div class="ticker__track">
-    <span>WHOOP 4.0</span><i class="mark mark--solid"></i><span>WHOOP 5.0</span><i class="mark mark--solid"></i><span>WHOOP MG</span><i class="mark mark--solid"></i><span>Bluetooth heart-rate straps</span><i class="mark mark--ring"></i><span>Oura</span><i class="mark mark--dash"></i><span>Garmin</span><i class="mark mark--dash"></i><span>Pebble</span><i class="mark mark--dash"></i><span>Mi Band</span><i class="mark mark--dash"></i><span>Colmi</span><i class="mark mark--dash"></i><span>Ultrahuman</span><i class="mark mark--dash"></i>
-    <span>WHOOP 4.0</span><i class="mark mark--solid"></i><span>WHOOP 5.0</span><i class="mark mark--solid"></i><span>WHOOP MG</span><i class="mark mark--solid"></i><span>Bluetooth heart-rate straps</span><i class="mark mark--ring"></i><span>Oura</span><i class="mark mark--dash"></i><span>Garmin</span><i class="mark mark--dash"></i><span>Pebble</span><i class="mark mark--dash"></i><span>Mi Band</span><i class="mark mark--dash"></i><span>Colmi</span><i class="mark mark--dash"></i><span>Ultrahuman</span><i class="mark mark--dash"></i>
-  </div>
-</div>
-<section class="devices" id="devices" aria-labelledby="devices-title">
-  <div class="wrap">
-    <div class="sechead">
-      <div class="reveal">
-        <p class="eyebrow eyebrow--ink">Devices</p>
-        <h2 id="devices-title">Works with what you&nbsp;wear.</h2>
-      </div>
-      <p class="lede reveal">It started with WHOOP bands. Now it’s becoming the open place where any wearable works. We only call a device supported once it has been checked on real hardware, so here is exactly where each one stands.</p>
-    </div>
-
-    <ol class="tiers" role="list">
-      <li class="tier tier--supported reveal">
-        <p class="tier__label"><i class="mark mark--solid" aria-hidden="true"></i>Supported</p>
-        <ul class="tier__devices" role="list">
-          <li>WHOOP 4.0</li>
-          <li>WHOOP 5.0</li>
-          <li>WHOOP MG</li>
-        </ul>
-        <p class="tier__note">Sync, sleep, heart rate and your full history, all on your phone.</p>
-      </li>
-      <li class="tier reveal">
-        <p class="tier__label"><i class="mark mark--ring" aria-hidden="true"></i>Works as a sensor</p>
-        <ul class="tier__devices" role="list">
-          <li>Any standard Bluetooth heart&#8209;rate strap</li>
-        </ul>
-        <p class="tier__note">Pair a chest strap or arm band for live heart rate while you work out.</p>
-      </li>
-      <li class="tier tier--beta reveal">
-        <p class="tier__label"><i class="mark mark--dash" aria-hidden="true"></i>Beta, off by default</p>
-        <ul class="tier__devices tier__devices--grid" role="list">
-          <li>Oura</li>
-          <li>Garmin</li>
-          <li>Pebble</li>
-          <li>Mi Band</li>
-          <li>Colmi</li>
-          <li>Ultrahuman</li>
-        </ul>
-        <p class="tier__note">Switched on once someone verifies them on real hardware. Own one? That someone could be you.</p>
-      </li>
-    </ol>
-
-    <aside class="notice reveal" aria-labelledby="fw-title">
-      <p class="notice__badge" aria-hidden="true">!</p>
-      <div>
-        <h3 id="fw-title">WHOOP 5.0 and MG owners, a quick heads-up</h3>
-        <p>Newer band firmware (<code>50.43.x</code>) can stop history from syncing. If you use your band with OpenStrap, please don’t reconnect it to the official app, and check the README before you update.</p>
-      </div>
-      <a class="textlink" href="https://github.com/OpenStrap/edge">Read the details</a>
-    </aside>
-  </div>
-</section>
-
-<section class="moment" aria-label="Community">
-  <div class="moment__media">
-    <img src="assets/community-park-circle.webp" alt="Four friends in running clothes sitting on the grass in a city park, laughing together." width="1264" height="848" loading="lazy" decoding="async">
-  </div>
-  <div class="moment__body wrap">
-    <p class="moment__quote reveal">By the community, for&nbsp;the&nbsp;community.</p>
-    <p class="moment__credit">Placeholder photo. We’d rather show yours.</p>
-  </div>
-</section>
-<section class="community" id="community" aria-labelledby="community-title">
-  <div class="wrap community__grid">
-    <div class="community__head reveal">
-      <p class="eyebrow eyebrow--ink">Community</p>
-      <h2 id="community-title">Made by the people who use&nbsp;it.</h2>
-      <p class="lede">GitHub made code something anyone can add to. We want health to work the same way. The guides, photos, videos and meetups all come from people like you.</p>
-      <a class="textlink" href="https://github.com/OpenStrap/edge/discussions/288">See a community example</a>
-    </div>
-
-    <ul class="ways" role="list">
-      <li class="reveal"><a class="way" href="https://github.com/OpenStrap/edge/discussions">
-        <h3>Write</h3>
-        <p>Explain a feature, a setup or something you learned. Plain words beat polish.</p>
-        <span class="way__arrow" aria-hidden="true">→</span>
-      </a></li>
-      <li class="reveal"><a class="way" href="https://github.com/OpenStrap/edge/discussions">
-        <h3>Shoot</h3>
-        <p>Photos and clips of real people training. Every placeholder on this page is waiting for yours.</p>
-        <span class="way__arrow" aria-hidden="true">→</span>
-      </a></li>
-      <li class="reveal"><a class="way" href="https://github.com/OpenStrap/edge/discussions">
-        <h3>Edit</h3>
-        <p>Turn raw footage and rough drafts into something worth sharing.</p>
-        <span class="way__arrow" aria-hidden="true">→</span>
-      </a></li>
-      <li class="reveal"><a class="way" href="https://github.com/OpenStrap/edge/discussions">
-        <h3>Organise a session</h3>
-        <p>A run club, a group ride, a shared sleep experiment with friends. Start small and local.</p>
-        <span class="way__arrow" aria-hidden="true">→</span>
-      </a></li>
-      <li class="reveal"><a class="way" href="https://github.com/OpenStrap/edge/discussions">
-        <h3>Test a device</h3>
-        <p>Own a band from the beta list? Try it, report what works, and help turn it on for everyone.</p>
-        <span class="way__arrow" aria-hidden="true">→</span>
-      </a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="cta" aria-labelledby="cta-title">
-  <div class="cta__media">
-    <img src="assets/cta-riverside-blue-hour.webp" alt="" width="1376" height="768" loading="lazy" decoding="async">
-  </div>
-  <div class="cta__body wrap">
-    <h2 id="cta-title" class="reveal">Bring your band. <br>Bring your people.</h2>
-    <div class="cta__actions reveal">
-      <a class="pill pill--light" href="https://github.com/OpenStrap/edge/releases">Download OpenStrap <span class="pill__arrow" aria-hidden="true">↗</span></a>
-      <a class="textlink textlink--light" href="https://github.com/OpenStrap/edge/discussions">Join the discussions</a>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer class="footer">
-  <div class="wrap footer__inner">
-    <a class="footer__brand" href="#top">openstrap</a>
-    <ul class="footer__links" role="list">
-      <li><a href="https://github.com/OpenStrap">GitHub</a></li>
-      <li><a href="https://github.com/OpenStrap/edge/releases">Download</a></li>
-      <li><a href="https://github.com/OpenStrap/edge/discussions">Discussions</a></li>
-      <li><a href="#">Discord</a><!-- TODO: Discord invite URL --></li>
-    </ul>
-    <p class="footer__legal">Free software under the <a href="https://github.com/OpenStrap/edge">AGPL-3.0</a>. Not a medical device. Not affiliated with any wearable maker.</p>
-  </div>
-</footer>
-<script src="main.js" defer></script>
-</body>
+    <!-- Structured data for search. Facts only: no ratings, no user counts. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://openstrap.org/#org",
+            "name": "OpenStrap",
+            "url": "https://openstrap.org/",
+            "logo": "https://openstrap.org/icon-512.png",
+            "sameAs": [
+              "https://github.com/OpenStrap",
+              "https://x.com/openstrap",
+              "https://www.linkedin.com/company/openstrap/",
+              "https://www.instagram.com/openstrap.edge/",
+              "https://www.reddit.com/r/OpenStrap/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://openstrap.org/#website",
+            "url": "https://openstrap.org/",
+            "name": "OpenStrap",
+            "publisher": { "@id": "https://openstrap.org/#org" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "MobileApplication",
+            "name": "OpenStrap Edge",
+            "description": "A free, open-source health app that connects to the wearables you already own over Bluetooth and analyses sleep, recovery, heart rate, HRV and training on your phone.",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "iOS, Android 8.0+",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+            "downloadUrl": "https://github.com/OpenStrap/edge/releases/latest",
+            "installUrl": "https://testflight.apple.com/join/2BVSwq65",
+            "publisher": { "@id": "https://openstrap.org/#org" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

@@ -1,0 +1,278 @@
+{
+  "fetchedAt": "2026-12-02T20:14:26.632Z",
+  "repos": [
+    {
+      "name": "edge",
+      "description": "App which allows you to use your health devices beyond subscriptions. Supports Workout Tracking, Nutrition Tracking, Wellness Excercise, Sleep, Recovery, Strain, and Many more.",
+      "url": "https://github.com/OpenStrap/edge",
+      "stars": 1002,
+      "forks": 194,
+      "language": "Dart"
+    },
+    {
+      "name": "protocol",
+      "description": "Pure Dart wearable protocol decoder — WHOOP 4.0/5/MG, generic Bluetooth HR straps, and the Oura ring. Bytes off the device in, named records out. Zero deps, runs on-device.",
+      "url": "https://github.com/OpenStrap/protocol",
+      "stars": 26,
+      "forks": 26,
+      "language": "Dart"
+    },
+    {
+      "name": "analytics",
+      "description": "Recovery, strain, sleep and more — computed from a WHOOP band's raw sensor stream using published, cited methods only. Pure Dart, deterministic, nothing invented.",
+      "url": "https://github.com/OpenStrap/analytics",
+      "stars": 17,
+      "forks": 34,
+      "language": "Dart"
+    }
+  ],
+  "stars": 1045,
+  "forks": 254,
+  "release": {
+    "tag": "v0.13.0",
+    "date": "2026-11-29T14:54:11Z",
+    "url": "https://github.com/OpenStrap/edge/releases/tag/v0.13.0"
+  },
+  "contributors": [
+    {
+      "login": "abdulsaheel",
+      "contributions": 3877,
+      "file": "/community/abdulsaheel.png"
+    },
+    {
+      "login": "mikenrafter",
+      "contributions": 247,
+      "file": "/community/mikenrafter.png"
+    },
+    {
+      "login": "mistral-vibe",
+      "contributions": 132,
+      "file": "/community/mistral-vibe.png"
+    },
+    {
+      "login": "DropTabl",
+      "contributions": 111,
+      "file": "/community/DropTabl.png"
+    },
+    {
+      "login": "dannymcc",
+      "contributions": 43,
+      "file": "/community/dannymcc.png"
+    },
+    {
+      "login": "Riedel-David",
+      "contributions": 31,
+      "file": "/community/Riedel-David.png"
+    },
+    {
+      "login": "KuljeetSinghXDA",
+      "contributions": 22,
+      "file": "/community/KuljeetSinghXDA.png"
+    },
+    {
+      "login": "BucciMobile",
+      "contributions": 16,
+      "file": "/community/BucciMobile.png"
+    },
+    {
+      "login": "localhoop",
+      "contributions": 15,
+      "file": "/community/localhoop.png"
+    },
+    {
+      "login": "Brackyt",
+      "contributions": 13,
+      "file": "/community/Brackyt.png"
+    },
+    {
+      "login": "svssathvik7",
+      "contributions": 13,
+      "file": "/community/svssathvik7.png"
+    },
+    {
+      "login": "pipiche38",
+      "contributions": 12,
+      "file": "/community/pipiche38.png"
+    },
+    {
+      "login": "Eyadmb",
+      "contributions": 10,
+      "file": "/community/Eyadmb.png"
+    },
+    {
+      "login": "kurexw",
+      "contributions": 8,
+      "file": "/community/kurexw.png"
+    },
+    {
+      "login": "cbarrado",
+      "contributions": 8,
+      "file": "/community/cbarrado.png"
+    },
+    {
+      "login": "gentbot",
+      "contributions": 8,
+      "file": "/community/gentbot.png"
+    },
+    {
+      "login": "OsamaMahmood",
+      "contributions": 7,
+      "file": "/community/OsamaMahmood.png"
+    },
+    {
+      "login": "magnetarQ",
+      "contributions": 6,
+      "file": "/community/magnetarQ.png"
+    },
+    {
+      "login": "chayapats",
+      "contributions": 5,
+      "file": "/community/chayapats.png"
+    },
+    {
+      "login": "tahir101981-creator",
+      "contributions": 5,
+      "file": "/community/tahir101981-creator.png"
+    },
+    {
+      "login": "MrAwesome",
+      "contributions": 4,
+      "file": "/community/MrAwesome.png"
+    },
+    {
+      "login": "JonasLaux",
+      "contributions": 4,
+      "file": "/community/JonasLaux.png"
+    },
+    {
+      "login": "timothydjon",
+      "contributions": 4,
+      "file": "/community/timothydjon.png"
+    },
+    {
+      "login": "Pablodvs",
+      "contributions": 4,
+      "file": "/community/Pablodvs.png"
+    },
+    {
+      "login": "therealslurp",
+      "contributions": 4,
+      "file": "/community/therealslurp.png"
+    },
+    {
+      "login": "rrrkkkyyyy",
+      "contributions": 3,
+      "file": "/community/rrrkkkyyyy.png"
+    },
+    {
+      "login": "alexforia",
+      "contributions": 3,
+      "file": "/community/alexforia.png"
+    },
+    {
+      "login": "MatteoFari",
+      "contributions": 3,
+      "file": "/community/MatteoFari.png"
+    },
+    {
+      "login": "Karim13014",
+      "contributions": 3,
+      "file": "/community/Karim13014.png"
+    },
+    {
+      "login": "andigandhi",
+      "contributions": 3,
+      "file": "/community/andigandhi.png"
+    },
+    {
+      "login": "sunny-noop",
+      "contributions": 3,
+      "file": "/community/sunny-noop.png"
+    },
+    {
+      "login": "devnoname120",
+      "contributions": 2,
+      "file": "/community/devnoname120.png"
+    },
+    {
+      "login": "Rory-Lambert",
+      "contributions": 2,
+      "file": "/community/Rory-Lambert.png"
+    },
+    {
+      "login": "SteeleND",
+      "contributions": 2,
+      "file": "/community/SteeleND.png"
+    },
+    {
+      "login": "obinfalah1",
+      "contributions": 1,
+      "file": "/community/obinfalah1.png"
+    },
+    {
+      "login": "Nico-Ferrero",
+      "contributions": 1,
+      "file": "/community/Nico-Ferrero.png"
+    },
+    {
+      "login": "namahsea",
+      "contributions": 1,
+      "file": "/community/namahsea.png"
+    },
+    {
+      "login": "IamYVJ",
+      "contributions": 1,
+      "file": "/community/IamYVJ.png"
+    },
+    {
+      "login": "RiffRaff4469",
+      "contributions": 1,
+      "file": "/community/RiffRaff4469.png"
+    },
+    {
+      "login": "Redtracx",
+      "contributions": 1,
+      "file": "/community/Redtracx.png"
+    },
+    {
+      "login": "PedroFlores199",
+      "contributions": 1,
+      "file": "/community/PedroFlores199.png"
+    },
+    {
+      "login": "rizosso",
+      "contributions": 1,
+      "file": "/community/rizosso.png"
+    },
+    {
+      "login": "MouryB",
+      "contributions": 1,
+      "file": "/community/MouryB.png"
+    },
+    {
+      "login": "TheHangMan97",
+      "contributions": 1,
+      "file": "/community/TheHangMan97.png"
+    },
+    {
+      "login": "ignaciojuarez",
+      "contributions": 1,
+      "file": "/community/ignaciojuarez.png"
+    },
+    {
+      "login": "christianblessing-me",
+      "contributions": 1,
+      "file": "/community/christianblessing-me.png"
+    },
+    {
+      "login": "highdeftant",
+      "contributions": 1,
+      "file": "/community/highdeftant.png"
+    },
+    {
+      "login": "SalmaanRauf",
+      "contributions": 1,
+      "file": "/community/SalmaanRauf.png"
+    }
+  ]
+}
