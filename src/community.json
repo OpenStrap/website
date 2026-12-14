@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-02T20:14:26.632Z",
+  "fetchedAt": "2026-12-14T19:31:44.280Z",
   "repos": [
     {
       "name": "edge",
       "description": "App which allows you to use your health devices beyond subscriptions. Supports Workout Tracking, Nutrition Tracking, Wellness Excercise, Sleep, Recovery, Strain, and Many more.",
       "url": "https://github.com/OpenStrap/edge",
-      "stars": 1002,
-      "forks": 194,
+      "stars": 1089,
+      "forks": 215,
       "language": "Dart"
     },
     {
@@ -14,34 +14,34 @@
       "description": "Pure Dart wearable protocol decoder — WHOOP 4.0/5/MG, generic Bluetooth HR straps, and the Oura ring. Bytes off the device in, named records out. Zero deps, runs on-device.",
       "url": "https://github.com/OpenStrap/protocol",
       "stars": 26,
-      "forks": 26,
+      "forks": 27,
       "language": "Dart"
     },
     {
       "name": "analytics",
       "description": "Recovery, strain, sleep and more — computed from a WHOOP band's raw sensor stream using published, cited methods only. Pure Dart, deterministic, nothing invented.",
       "url": "https://github.com/OpenStrap/analytics",
-      "stars": 17,
-      "forks": 34,
+      "stars": 18,
+      "forks": 38,
       "language": "Dart"
     }
   ],
-  "stars": 1045,
-  "forks": 254,
+  "stars": 1133,
+  "forks": 280,
   "release": {
-    "tag": "v0.13.0",
-    "date": "2026-11-29T14:54:11Z",
-    "url": "https://github.com/OpenStrap/edge/releases/tag/v0.13.0"
+    "tag": "v0.14.0",
+    "date": "2026-12-13T07:19:04Z",
+    "url": "https://github.com/OpenStrap/edge/releases/tag/v0.14.0"
   },
   "contributors": [
     {
       "login": "abdulsaheel",
-      "contributions": 3877,
+      "contributions": 4765,
       "file": "/community/abdulsaheel.png"
     },
     {
       "login": "mikenrafter",
-      "contributions": 247,
+      "contributions": 255,
       "file": "/community/mikenrafter.png"
     },
     {
@@ -55,14 +55,29 @@
       "file": "/community/DropTabl.png"
     },
     {
+      "login": "Boyonbike",
+      "contributions": 70,
+      "file": "/community/Boyonbike.png"
+    },
+    {
       "login": "dannymcc",
       "contributions": 43,
       "file": "/community/dannymcc.png"
     },
     {
+      "login": "infrabill",
+      "contributions": 36,
+      "file": "/community/infrabill.png"
+    },
+    {
       "login": "Riedel-David",
       "contributions": 31,
       "file": "/community/Riedel-David.png"
+    },
+    {
+      "login": "devnoname120",
+      "contributions": 29,
+      "file": "/community/devnoname120.png"
     },
     {
       "login": "KuljeetSinghXDA",
@@ -95,19 +110,14 @@
       "file": "/community/pipiche38.png"
     },
     {
+      "login": "magnetarQ",
+      "contributions": 12,
+      "file": "/community/magnetarQ.png"
+    },
+    {
       "login": "Eyadmb",
       "contributions": 10,
       "file": "/community/Eyadmb.png"
-    },
-    {
-      "login": "kurexw",
-      "contributions": 8,
-      "file": "/community/kurexw.png"
-    },
-    {
-      "login": "cbarrado",
-      "contributions": 8,
-      "file": "/community/cbarrado.png"
     },
     {
       "login": "gentbot",
@@ -115,14 +125,24 @@
       "file": "/community/gentbot.png"
     },
     {
+      "login": "rafaelgmrs",
+      "contributions": 8,
+      "file": "/community/rafaelgmrs.png"
+    },
+    {
+      "login": "cbarrado",
+      "contributions": 8,
+      "file": "/community/cbarrado.png"
+    },
+    {
+      "login": "kurexw",
+      "contributions": 8,
+      "file": "/community/kurexw.png"
+    },
+    {
       "login": "OsamaMahmood",
       "contributions": 7,
       "file": "/community/OsamaMahmood.png"
-    },
-    {
-      "login": "magnetarQ",
-      "contributions": 6,
-      "file": "/community/magnetarQ.png"
     },
     {
       "login": "chayapats",
@@ -135,9 +155,14 @@
       "file": "/community/tahir101981-creator.png"
     },
     {
-      "login": "MrAwesome",
+      "login": "timothydjon",
       "contributions": 4,
-      "file": "/community/MrAwesome.png"
+      "file": "/community/timothydjon.png"
+    },
+    {
+      "login": "sanjuruk",
+      "contributions": 4,
+      "file": "/community/sanjuruk.png"
     },
     {
       "login": "JonasLaux",
@@ -145,14 +170,9 @@
       "file": "/community/JonasLaux.png"
     },
     {
-      "login": "timothydjon",
+      "login": "MrAwesome",
       "contributions": 4,
-      "file": "/community/timothydjon.png"
-    },
-    {
-      "login": "Pablodvs",
-      "contributions": 4,
-      "file": "/community/Pablodvs.png"
+      "file": "/community/MrAwesome.png"
     },
     {
       "login": "therealslurp",
@@ -160,24 +180,9 @@
       "file": "/community/therealslurp.png"
     },
     {
-      "login": "rrrkkkyyyy",
-      "contributions": 3,
-      "file": "/community/rrrkkkyyyy.png"
-    },
-    {
-      "login": "alexforia",
-      "contributions": 3,
-      "file": "/community/alexforia.png"
-    },
-    {
-      "login": "MatteoFari",
-      "contributions": 3,
-      "file": "/community/MatteoFari.png"
-    },
-    {
-      "login": "Karim13014",
-      "contributions": 3,
-      "file": "/community/Karim13014.png"
+      "login": "Pablodvs",
+      "contributions": 4,
+      "file": "/community/Pablodvs.png"
     },
     {
       "login": "andigandhi",
@@ -185,24 +190,44 @@
       "file": "/community/andigandhi.png"
     },
     {
+      "login": "Karim13014",
+      "contributions": 3,
+      "file": "/community/Karim13014.png"
+    },
+    {
+      "login": "MatteoFari",
+      "contributions": 3,
+      "file": "/community/MatteoFari.png"
+    },
+    {
+      "login": "diwalsaber",
+      "contributions": 3,
+      "file": "/community/diwalsaber.png"
+    },
+    {
+      "login": "alexforia",
+      "contributions": 3,
+      "file": "/community/alexforia.png"
+    },
+    {
+      "login": "rrrkkkyyyy",
+      "contributions": 3,
+      "file": "/community/rrrkkkyyyy.png"
+    },
+    {
       "login": "sunny-noop",
       "contributions": 3,
       "file": "/community/sunny-noop.png"
     },
     {
-      "login": "devnoname120",
+      "login": "SteeleND",
       "contributions": 2,
-      "file": "/community/devnoname120.png"
+      "file": "/community/SteeleND.png"
     },
     {
       "login": "Rory-Lambert",
       "contributions": 2,
       "file": "/community/Rory-Lambert.png"
-    },
-    {
-      "login": "SteeleND",
-      "contributions": 2,
-      "file": "/community/SteeleND.png"
     },
     {
       "login": "obinfalah1",
