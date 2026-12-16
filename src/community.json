@@ -1,19 +1,19 @@
 {
-  "fetchedAt": "2026-12-15T23:21:40.410Z",
+  "fetchedAt": "2026-12-16T14:32:29.705Z",
   "repos": [
     {
       "name": "edge",
       "description": "App which allows you to use your health devices beyond subscriptions. Supports Workout Tracking, Nutrition Tracking, Wellness Excercise, Sleep, Recovery, Strain, and Many more.",
       "url": "https://github.com/OpenStrap/edge",
-      "stars": 1096,
-      "forks": 216,
+      "stars": 1100,
+      "forks": 217,
       "language": "Dart"
     },
     {
       "name": "protocol",
       "description": "Pure Dart wearable protocol decoder — WHOOP 4.0/5/MG, generic Bluetooth HR straps, and the Oura ring. Bytes off the device in, named records out. Zero deps, runs on-device.",
       "url": "https://github.com/OpenStrap/protocol",
-      "stars": 26,
+      "stars": 27,
       "forks": 27,
       "language": "Dart"
     },
@@ -22,12 +22,12 @@
       "description": "Recovery, strain, sleep and more — computed from a WHOOP band's raw sensor stream using published, cited methods only. Pure Dart, deterministic, nothing invented.",
       "url": "https://github.com/OpenStrap/analytics",
       "stars": 18,
-      "forks": 38,
+      "forks": 39,
       "language": "Dart"
     }
   ],
-  "stars": 1140,
-  "forks": 281,
+  "stars": 1145,
+  "forks": 283,
   "release": {
     "tag": "v0.14.0",
     "date": "2026-12-13T07:19:04Z",
