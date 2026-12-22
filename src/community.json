@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-21T10:47:07.321Z",
+  "fetchedAt": "2026-12-22T10:24:50.370Z",
   "repos": [
     {
       "name": "edge",
       "description": "App which allows you to use your health devices beyond subscriptions. Supports Workout Tracking, Nutrition Tracking, Wellness Excercise, Sleep, Recovery, Strain, and Many more.",
       "url": "https://github.com/OpenStrap/edge",
-      "stars": 1174,
-      "forks": 225,
+      "stars": 1183,
+      "forks": 229,
       "language": "Dart"
     },
     {
@@ -22,12 +22,12 @@
       "description": "Recovery, strain, sleep and more — computed from a WHOOP band's raw sensor stream using published, cited methods only. Pure Dart, deterministic, nothing invented.",
       "url": "https://github.com/OpenStrap/analytics",
       "stars": 19,
-      "forks": 40,
+      "forks": 42,
       "language": "Dart"
     }
   ],
-  "stars": 1221,
-  "forks": 293,
+  "stars": 1230,
+  "forks": 299,
   "release": {
     "tag": "v0.14.0",
     "date": "2026-12-13T07:19:04Z",
@@ -36,7 +36,7 @@
   "contributors": [
     {
       "login": "abdulsaheel",
-      "contributions": 5283,
+      "contributions": 5383,
       "file": "/community/abdulsaheel.png"
     },
     {
@@ -56,8 +56,13 @@
     },
     {
       "login": "Boyonbike",
-      "contributions": 74,
+      "contributions": 108,
       "file": "/community/Boyonbike.png"
+    },
+    {
+      "login": "paradix86",
+      "contributions": 83,
+      "file": "/community/paradix86.png"
     },
     {
       "login": "dannymcc",
@@ -80,14 +85,24 @@
       "file": "/community/devnoname120.png"
     },
     {
+      "login": "magnetarQ",
+      "contributions": 28,
+      "file": "/community/magnetarQ.png"
+    },
+    {
       "login": "KuljeetSinghXDA",
       "contributions": 22,
       "file": "/community/KuljeetSinghXDA.png"
     },
     {
-      "login": "magnetarQ",
-      "contributions": 20,
-      "file": "/community/magnetarQ.png"
+      "login": "tigercraft4",
+      "contributions": 17,
+      "file": "/community/tigercraft4.png"
+    },
+    {
+      "login": "sanjuruk",
+      "contributions": 17,
+      "file": "/community/sanjuruk.png"
     },
     {
       "login": "BucciMobile",
@@ -120,14 +135,9 @@
       "file": "/community/Eyadmb.png"
     },
     {
-      "login": "kurexw",
+      "login": "gentbot",
       "contributions": 8,
-      "file": "/community/kurexw.png"
-    },
-    {
-      "login": "cbarrado",
-      "contributions": 8,
-      "file": "/community/cbarrado.png"
+      "file": "/community/gentbot.png"
     },
     {
       "login": "rafaelgmrs",
@@ -135,19 +145,24 @@
       "file": "/community/rafaelgmrs.png"
     },
     {
-      "login": "gentbot",
+      "login": "cbarrado",
       "contributions": 8,
-      "file": "/community/gentbot.png"
+      "file": "/community/cbarrado.png"
+    },
+    {
+      "login": "kurexw",
+      "contributions": 8,
+      "file": "/community/kurexw.png"
+    },
+    {
+      "login": "julian-calleja",
+      "contributions": 7,
+      "file": "/community/julian-calleja.png"
     },
     {
       "login": "OsamaMahmood",
       "contributions": 7,
       "file": "/community/OsamaMahmood.png"
-    },
-    {
-      "login": "paradix86",
-      "contributions": 7,
-      "file": "/community/paradix86.png"
     },
     {
       "login": "chayapats",
@@ -168,11 +183,6 @@
       "login": "timothydjon",
       "contributions": 4,
       "file": "/community/timothydjon.png"
-    },
-    {
-      "login": "sanjuruk",
-      "contributions": 4,
-      "file": "/community/sanjuruk.png"
     },
     {
       "login": "JonasLaux",
@@ -230,11 +240,6 @@
       "file": "/community/sunny-noop.png"
     },
     {
-      "login": "tigercraft4",
-      "contributions": 2,
-      "file": "/community/tigercraft4.png"
-    },
-    {
       "login": "SteeleND",
       "contributions": 2,
       "file": "/community/SteeleND.png"
@@ -243,11 +248,6 @@
       "login": "Rory-Lambert",
       "contributions": 2,
       "file": "/community/Rory-Lambert.png"
-    },
-    {
-      "login": "julian-calleja",
-      "contributions": 2,
-      "file": "/community/julian-calleja.png"
     },
     {
       "login": "Joshglobal",
