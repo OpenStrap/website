@@ -12,7 +12,7 @@ const ROW_A = [
   ['lipponen2019', 'Beat correction'],
   ['laguna1998', 'Lomb–Scargle spectrum'],
   ['vanhees2015', 'Sleep from movement'],
-  ['plews2013', 'HRV-guided training'],
+  ['fonseca2015', 'Sleep stages'],
   ['page1954', 'Change detection (CUSUM)'],
   ['nelson1979', 'Cosinor rhythm'],
 ]
@@ -21,11 +21,9 @@ const ROW_B = [
   ['banister1975', 'Fitness and fatigue'],
   ['webster1982', 'Wake detection'],
   ['cole1992', 'Wake detection'],
-  ['kiviniemi2007', 'HRV-guided training'],
-  ['karlen2013', 'Breathing rate'],
+  ['welch1967', 'Breathing rate'],
   ['baevsky2001', 'Stress index'],
-  ['pimentel2017', 'Breathing rate'],
-  ['rosenblum2024', 'Cycle tracking'],
+  ['rosenblum2024', 'Sleep cycles'],
 ]
 
 export default function Methods() {
@@ -42,7 +40,7 @@ export default function Methods() {
               Published methods. <span>Not a black box.</span>
             </>
           }
-          sub="Every score is built from peer-reviewed research. When data is missing you see a dash, never a guess."
+          sub="Built on published research, with our own rules marked. When data is missing you see a dash, never a guess."
         />
       </div>
 

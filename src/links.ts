@@ -1,4 +1,4 @@
-// External links used across the site. TestFlight is the public Community group; re-check before launch.
+// External links used across the site. TestFlight is the public Community group.
 // TARGETS are the real URLs. The site links to /go/<name> instead (see LINKS), and the Worker counts the click
 // and redirects, so every outbound click is measured. The Worker imports TARGETS from here.
 export const TARGETS = {

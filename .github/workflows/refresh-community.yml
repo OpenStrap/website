@@ -1,6 +1,6 @@
 # Refreshes the GitHub numbers on the Community page once a day.
 # Runs `npm run community`, commits src/community.json and public/community/ if anything changed,
-# and the push to main triggers the Cloudflare Pages build.
+# to main. The site picks them up on the next deploy.
 name: Refresh community numbers
 
 on:

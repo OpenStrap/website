@@ -1,5 +1,5 @@
 /*
- * Papers cited in OpenStrap/analytics (code comments, checked Nov 2026). Used by /science and
+ * Papers cited in OpenStrap/analytics (code comments, checked Dec 2026). Used by /science and
  * the citation strip on the home page. DOIs checked against Crossref, Nelson 1979 against PubMed.
  * Add a paper here only once it is cited in code.
  */
@@ -21,10 +21,8 @@ export const REFS: Ref[] = [
   { id: 'webster1982', short: 'Webster 1982', authors: 'Webster JB, Kripke DF, Messin S, et al.', title: 'An activity-based sleep monitor system for ambulatory use.', source: 'Sleep. 1982;5(4):389–399.', href: doi('10.1093/sleep/5.4.389') },
   { id: 'cole1992', short: 'Cole 1992', authors: 'Cole RJ, Kripke DF, Gruen W, et al.', title: 'Automatic sleep/wake identification from wrist activity.', source: 'Sleep. 1992;15(5):461–469.', href: doi('10.1093/sleep/15.5.461') },
   { id: 'rosenblum2024', short: 'Rosenblum 2024', authors: 'Rosenblum Y, Jafarzadeh Esfahani M, Adelhöfer N, et al.', title: 'Fractal cycles of sleep, a new aperiodic activity-based definition of sleep cycles.', source: 'eLife. 2024;13:RP96784.', href: doi('10.7554/eLife.96784') },
-  { id: 'plews2013', short: 'Plews 2013', authors: 'Plews DJ, Laursen PB, Stanley J, et al.', title: 'Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring.', source: 'Sports Med. 2013;43(9):773–781.', href: doi('10.1007/s40279-013-0071-8') },
-  { id: 'kiviniemi2007', short: 'Kiviniemi 2007', authors: 'Kiviniemi AM, Hautala AJ, Kinnunen H, et al.', title: 'Endurance training guided individually by daily heart rate variability measurements.', source: 'Eur J Appl Physiol. 2007;101(6):743–751.', href: doi('10.1007/s00421-007-0552-2') },
-  { id: 'pimentel2017', short: 'Pimentel 2017', authors: 'Pimentel MAF, Johnson AEW, Charlton PH, et al.', title: 'Toward a robust estimation of respiratory rate from pulse oximeters.', source: 'IEEE Trans Biomed Eng. 2017;64(8):1914–1923.', href: doi('10.1109/TBME.2016.2613124') },
-  { id: 'karlen2013', short: 'Karlen 2013', authors: 'Karlen W, Raman S, Ansermino JM, et al.', title: 'Multiparameter respiratory rate estimation from the photoplethysmogram.', source: 'IEEE Trans Biomed Eng. 2013;60(7):1946–1953.', href: doi('10.1109/TBME.2013.2246160') },
+  { id: 'welch1967', short: 'Welch 1967', authors: 'Welch PD', title: 'The use of fast Fourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms.', source: 'IEEE Trans Audio Electroacoust. 1967;15(2):70–73.', href: doi('10.1109/TAU.1967.1161901') },
+  { id: 'fonseca2015', short: 'Fonseca 2015', authors: 'Fonseca P, Long X, Radha M, et al.', title: 'Sleep stage classification with ECG and respiratory effort.', source: 'Physiol Meas. 2015;36(10):2027–2040.', href: doi('10.1088/0967-3334/36/10/2027') },
   // ponytail: no DOI or index entry exists; page range differs between secondary sources, so it is left out.
   { id: 'baevsky2001', short: 'Baevsky 2001', authors: 'Baevsky RM, et al.', title: 'Analysis of heart rate variability using different electrocardiographic systems (methodical recommendations).', source: 'Vestnik Arrhythmologii. 2001;24. In Russian.' },
   { id: 'page1954', short: 'Page 1954', authors: 'Page ES', title: 'Continuous inspection schemes.', source: 'Biometrika. 1954;41(1–2):100–115.', href: doi('10.1093/biomet/41.1-2.100') },
