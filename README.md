@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# openstrap.org
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The website for [OpenStrap](https://github.com/OpenStrap/edge), a health app for your wearables.
 
-Currently, two official plugins are available:
+React, Vite and a small Cloudflare Worker (`worker/index.js`) that sets link previews per page, builds the sitemap and counts outbound clicks. Blog posts come from Ghost's Content API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The blog needs a Ghost site: copy `.env.example` to `.env.local` and fill it in.
+
+## Deploy
+
+```sh
+npm run deploy
+```
+
+`wrangler.jsonc` points at our domains, our D1 database and our Ghost blog. Change those before deploying your own copy. The click counter expects a D1 table:
+
+```sql
+CREATE TABLE events (ts INTEGER, kind TEXT, label TEXT, ref TEXT, utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, country TEXT, bot INTEGER);
+```
+
+## Editing content
+
+- Science page: every method must match what the app computes in [OpenStrap/analytics](https://github.com/OpenStrap/analytics), and every paper in `src/refs.ts` must be cited there.
+- Community numbers are refreshed daily by a GitHub Action (`npm run community`).
+
+## Licence
+
+The code is [AGPL-3.0](LICENSE). The OpenStrap name, logo and the photos and artwork under `src/assets` and `public` are not covered by it. Contributor avatars belong to their owners.

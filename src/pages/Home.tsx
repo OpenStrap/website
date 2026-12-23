@@ -12,7 +12,7 @@ import Download from '../sections/Download'
 import '../sections/sections.css'
 
 /*
- * Order follows what the audience asks, in turn (research, Nov 2026):
+ * Order follows what the audience asks, in turn :
  * is it legit and does it work with mine, what does it show, what does it cost me,
  * can the maker switch it off, which devices exactly, are the numbers sound, who builds it.
  * Night and paper sections alternate.
