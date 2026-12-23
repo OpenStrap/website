@@ -11,8 +11,9 @@ import './Pages.css'
 
 /*
  * Every method and citation here is taken from the comments in OpenStrap/analytics
- * (lib/src/onehz/...), checked against the code in Nov 2026. Re-check before editing.
+ * (lib/src/onehz/...) and what edge actually calls, checked in Dec 2026. Re-check before editing.
  * The illness flag is a plain Page CUSUM; the code no longer cites Alavi 2022 / Mishra 2020.
+ * Recovery is readinessComposite (our own weights), not the Plews lnRMSSD score.
  */
 
 const author = (id: string) => REF[id].short.replace(/ \d{4}$/, '')
@@ -24,6 +25,7 @@ const METHODS: { metric: string; methods: { name: string; refs?: string[]; note?
     metric: 'Strain and training load',
     methods: [
       { name: 'Training impulse (TRIMP)', refs: ['banister1991', 'morton1990'] },
+      { name: 'The 0 to 21 strain scale', note: 'our own rule' },
       { name: 'Fitness and fatigue model', refs: ['banister1975'] },
       { name: 'Maximum heart rate', refs: ['tanaka2001'] },
     ],
@@ -41,21 +43,22 @@ const METHODS: { metric: string; methods: { name: string; refs?: string[]; note?
     methods: [
       { name: 'Movement and in-bed detection', refs: ['vanhees2013', 'vanhees2015', 'vanhees2018'] },
       { name: 'Wake rules', refs: ['webster1982', 'cole1992'] },
-      { name: 'Sleep cycles', refs: ['rosenblum2024'] },
+      { name: 'Light, deep and REM stages (estimate)', note: 'our own weights, after', refs: ['fonseca2015'] },
+      { name: 'Sleep cycles', note: 'an EEG method, adapted here to heart rhythm, after', refs: ['rosenblum2024'] },
     ],
   },
   {
     metric: 'Recovery',
     methods: [
-      { name: 'Log-transformed RMSSD', refs: ['plews2013', 'kiviniemi2007'] },
-      { name: 'Compared with your own baseline', note: 'median and spread of your past 14+ nights' },
+      { name: 'HRV, resting heart rate, breathing and skin temperature', note: 'weighted by our own rule' },
+      { name: 'Compared with your own baseline', note: 'median and spread of at least 14 nights' },
     ],
   },
   {
     metric: 'Breathing',
     methods: [
-      { name: 'Respiratory rate from heart rhythm', note: 'after', refs: ['pimentel2017'] },
-      { name: 'Signal quality gate', refs: ['karlen2013'] },
+      { name: 'Respiratory rate from heart rhythm', refs: ['welch1967', 'laguna1998'] },
+      { name: 'Agreement check across the night', note: 'our own rule' },
     ],
   },
   {
@@ -71,7 +74,7 @@ const METHODS: { metric: string; methods: { name: string; refs?: string[]; note?
 const TIERS = [
   {
     name: 'Measured',
-    text: 'Read directly from the sensor or defined exactly, like heart rate and sleep timing.',
+    text: 'Read directly from the sensor or defined exactly, like heart rate.',
   },
   {
     name: 'High confidence',
@@ -79,7 +82,7 @@ const TIERS = [
   },
   {
     name: 'Estimate',
-    text: 'A published method applied to a wrist sensor, like strain and recovery. Useful for trends, not lab-grade.',
+    text: 'A published method applied to a wrist sensor, like sleep stages, strain and recovery. Useful for trends, not lab-grade.',
   },
   {
     name: 'Relative',
@@ -90,12 +93,12 @@ const TIERS = [
 export default function SciencePage() {
   return (
     <>
-      <Meta title="Science" description="The published, cited methods behind every OpenStrap metric, and how the app shows its confidence." />
+      <Meta title="Science" description="The methods behind OpenStrap metrics, their sources, and how the app shows its confidence." />
       <PageHead
         photo={headScience}
         label="Science"
         title="Published methods. Honest numbers."
-        intro="Every score comes from peer-reviewed research, computed on your phone."
+        intro="Built on published research, with our own rules marked. Computed on your phone."
       />
 
       <section className="sec" aria-labelledby="methods-title">
@@ -105,7 +108,7 @@ export default function SciencePage() {
             eyebrow="Methods"
             title={
               <>
-                What each score is built on. <span>Cited in the code.</span>
+                What each score is built on. <span>Sources in the code.</span>
               </>
             }
             sub="No guessing at another company’s formula. Anyone can check the method behind a number."
@@ -186,6 +189,10 @@ export default function SciencePage() {
             </p>
             <p className="gaps__body">
               These numbers are OpenStrap’s own, so they won’t match another app’s scores.
+            </p>
+            <p className="gaps__body">
+              Sleep stages are the weakest number. Tested against lab sleep studies on 49 people, agreement was low
+              (kappa 0.13, where 0 is chance and 1 is perfect). Read them as a rough guide.
             </p>
           </Reveal>
           <Reveal className="gaps__demo" delay={0.1}>

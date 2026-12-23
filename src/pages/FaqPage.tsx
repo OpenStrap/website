@@ -80,7 +80,7 @@ const FAQ: { group: string; items: { q: string; a: ReactNode }[] }[] = [
         q: 'Will my numbers match WHOOP or Oura?',
         a: (
           <>
-            No, and they aren’t meant to. OpenStrap uses its own published, cited methods, listed on the{' '}
+            No, and they aren’t meant to. OpenStrap uses its own methods, with their sources listed on the{' '}
             <Link to="/science">science page</Link>, so its scores are its own.
           </>
         ),

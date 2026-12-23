@@ -20,7 +20,7 @@ const PAGES = {
   },
   '/science': {
     title: 'Science',
-    description: 'The published, cited methods behind every OpenStrap metric, and how the app shows its confidence.',
+    description: 'The methods behind OpenStrap metrics, their sources, and how the app shows its confidence.',
     image: 'science', alt: 'A wearable sensor glowing green, with the words: Published methods. Honest numbers.',
   },
   '/privacy': {
