@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-23T10:19:14.402Z",
+  "fetchedAt": "2026-12-24T10:35:14.842Z",
   "repos": [
     {
       "name": "edge",
       "description": "App which allows you to use your health devices beyond subscriptions. Supports Workout Tracking, Nutrition Tracking, Wellness Excercise, Sleep, Recovery, Strain, and Many more.",
       "url": "https://github.com/OpenStrap/edge",
-      "stars": 1194,
-      "forks": 229,
+      "stars": 1203,
+      "forks": 230,
       "language": "Dart"
     },
     {
@@ -26,8 +26,8 @@
       "language": "Dart"
     }
   ],
-  "stars": 1241,
-  "forks": 299,
+  "stars": 1250,
+  "forks": 300,
   "release": {
     "tag": "v0.14.0",
     "date": "2026-12-13T07:19:04Z",
@@ -36,7 +36,7 @@
   "contributors": [
     {
       "login": "abdulsaheel",
-      "contributions": 5424,
+      "contributions": 5436,
       "file": "/community/abdulsaheel.png"
     },
     {
