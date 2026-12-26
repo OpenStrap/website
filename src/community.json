@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-25T10:44:08.619Z",
+  "fetchedAt": "2026-12-26T10:13:45.415Z",
   "repos": [
     {
       "name": "edge",
       "description": "App which allows you to use your health devices beyond subscriptions. Supports Workout Tracking, Nutrition Tracking, Wellness Excercise, Sleep, Recovery, Strain, and Many more.",
       "url": "https://github.com/OpenStrap/edge",
-      "stars": 1219,
-      "forks": 233,
+      "stars": 1227,
+      "forks": 234,
       "language": "Dart"
     },
     {
@@ -22,12 +22,12 @@
       "description": "Recovery, strain, sleep and more — computed from a WHOOP band's raw sensor stream using published, cited methods only. Pure Dart, deterministic, nothing invented.",
       "url": "https://github.com/OpenStrap/analytics",
       "stars": 19,
-      "forks": 42,
+      "forks": 43,
       "language": "Dart"
     }
   ],
-  "stars": 1267,
-  "forks": 303,
+  "stars": 1275,
+  "forks": 305,
   "release": {
     "tag": "v0.14.0",
     "date": "2026-12-13T07:19:04Z",
