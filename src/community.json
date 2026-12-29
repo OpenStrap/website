@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-28T11:45:18.015Z",
+  "fetchedAt": "2026-12-29T11:14:23.819Z",
   "repos": [
     {
       "name": "edge",
       "description": "App which allows you to use your health devices beyond subscriptions. Supports Workout Tracking, Nutrition Tracking, Wellness Excercise, Sleep, Recovery, Strain, and Many more.",
       "url": "https://github.com/OpenStrap/edge",
-      "stars": 1256,
-      "forks": 244,
+      "stars": 1261,
+      "forks": 245,
       "language": "Dart"
     },
     {
@@ -14,7 +14,7 @@
       "description": "Pure Dart wearable protocol decoder — WHOOP 4.0/5/MG, generic Bluetooth HR straps, and the Oura ring. Bytes off the device in, named records out. Zero deps, runs on-device.",
       "url": "https://github.com/OpenStrap/protocol",
       "stars": 29,
-      "forks": 28,
+      "forks": 27,
       "language": "Dart"
     },
     {
@@ -26,7 +26,7 @@
       "language": "Dart"
     }
   ],
-  "stars": 1305,
+  "stars": 1310,
   "forks": 316,
   "release": {
     "tag": "v0.14.0",
@@ -36,7 +36,7 @@
   "contributors": [
     {
       "login": "abdulsaheel",
-      "contributions": 5436,
+      "contributions": 5964,
       "file": "/community/abdulsaheel.png"
     },
     {
@@ -50,19 +50,19 @@
       "file": "/community/mistral-vibe.png"
     },
     {
-      "login": "DropTabl",
-      "contributions": 111,
-      "file": "/community/DropTabl.png"
-    },
-    {
       "login": "Boyonbike",
-      "contributions": 108,
+      "contributions": 112,
       "file": "/community/Boyonbike.png"
     },
     {
       "login": "paradix86",
-      "contributions": 93,
+      "contributions": 111,
       "file": "/community/paradix86.png"
+    },
+    {
+      "login": "DropTabl",
+      "contributions": 111,
+      "file": "/community/DropTabl.png"
     },
     {
       "login": "dannymcc",
@@ -73,6 +73,11 @@
       "login": "infrabill",
       "contributions": 36,
       "file": "/community/infrabill.png"
+    },
+    {
+      "login": "sanjuruk",
+      "contributions": 33,
+      "file": "/community/sanjuruk.png"
     },
     {
       "login": "magnetarQ",
@@ -93,11 +98,6 @@
       "login": "KuljeetSinghXDA",
       "contributions": 22,
       "file": "/community/KuljeetSinghXDA.png"
-    },
-    {
-      "login": "sanjuruk",
-      "contributions": 19,
-      "file": "/community/sanjuruk.png"
     },
     {
       "login": "tigercraft4",
@@ -130,19 +130,24 @@
       "file": "/community/pipiche38.png"
     },
     {
+      "login": "rafaelgmrs",
+      "contributions": 11,
+      "file": "/community/rafaelgmrs.png"
+    },
+    {
       "login": "Eyadmb",
       "contributions": 10,
       "file": "/community/Eyadmb.png"
     },
     {
+      "login": "kheery12",
+      "contributions": 9,
+      "file": "/community/kheery12.png"
+    },
+    {
       "login": "gentbot",
       "contributions": 8,
       "file": "/community/gentbot.png"
-    },
-    {
-      "login": "rafaelgmrs",
-      "contributions": 8,
-      "file": "/community/rafaelgmrs.png"
     },
     {
       "login": "cbarrado",
@@ -166,7 +171,7 @@
     },
     {
       "login": "chayapats",
-      "contributions": 5,
+      "contributions": 7,
       "file": "/community/chayapats.png"
     },
     {
@@ -248,6 +253,11 @@
       "login": "Rory-Lambert",
       "contributions": 2,
       "file": "/community/Rory-Lambert.png"
+    },
+    {
+      "login": "claude",
+      "contributions": 2,
+      "file": "/community/claude.png"
     },
     {
       "login": "Joshglobal",
