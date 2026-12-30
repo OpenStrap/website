@@ -1,19 +1,19 @@
 {
-  "fetchedAt": "2026-12-29T11:14:23.819Z",
+  "fetchedAt": "2026-12-30T10:53:26.206Z",
   "repos": [
     {
       "name": "edge",
       "description": "App which allows you to use your health devices beyond subscriptions. Supports Workout Tracking, Nutrition Tracking, Wellness Excercise, Sleep, Recovery, Strain, and Many more.",
       "url": "https://github.com/OpenStrap/edge",
-      "stars": 1261,
-      "forks": 245,
+      "stars": 1271,
+      "forks": 246,
       "language": "Dart"
     },
     {
       "name": "protocol",
       "description": "Pure Dart wearable protocol decoder — WHOOP 4.0/5/MG, generic Bluetooth HR straps, and the Oura ring. Bytes off the device in, named records out. Zero deps, runs on-device.",
       "url": "https://github.com/OpenStrap/protocol",
-      "stars": 29,
+      "stars": 30,
       "forks": 27,
       "language": "Dart"
     },
@@ -26,23 +26,28 @@
       "language": "Dart"
     }
   ],
-  "stars": 1310,
-  "forks": 316,
+  "stars": 1321,
+  "forks": 317,
   "release": {
-    "tag": "v0.14.0",
-    "date": "2026-12-13T07:19:04Z",
-    "url": "https://github.com/OpenStrap/edge/releases/tag/v0.14.0"
+    "tag": "v0.15.0",
+    "date": "2026-12-29T21:01:59Z",
+    "url": "https://github.com/OpenStrap/edge/releases/tag/v0.15.0"
   },
   "contributors": [
     {
       "login": "abdulsaheel",
-      "contributions": 5964,
+      "contributions": 6056,
       "file": "/community/abdulsaheel.png"
     },
     {
       "login": "mikenrafter",
-      "contributions": 342,
+      "contributions": 351,
       "file": "/community/mikenrafter.png"
+    },
+    {
+      "login": "paradix86",
+      "contributions": 145,
+      "file": "/community/paradix86.png"
     },
     {
       "login": "mistral-vibe",
@@ -53,11 +58,6 @@
       "login": "Boyonbike",
       "contributions": 112,
       "file": "/community/Boyonbike.png"
-    },
-    {
-      "login": "paradix86",
-      "contributions": 111,
-      "file": "/community/paradix86.png"
     },
     {
       "login": "DropTabl",
@@ -245,6 +245,11 @@
       "file": "/community/sunny-noop.png"
     },
     {
+      "login": "IamYVJ",
+      "contributions": 2,
+      "file": "/community/IamYVJ.png"
+    },
+    {
       "login": "SteeleND",
       "contributions": 2,
       "file": "/community/SteeleND.png"
@@ -278,11 +283,6 @@
       "login": "namahsea",
       "contributions": 1,
       "file": "/community/namahsea.png"
-    },
-    {
-      "login": "IamYVJ",
-      "contributions": 1,
-      "file": "/community/IamYVJ.png"
     },
     {
       "login": "RiffRaff4469",
